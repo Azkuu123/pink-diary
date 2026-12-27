@@ -1,14 +1,24 @@
+import { useEffect, useState } from 'react';
+
 interface GreetingProps {
   name: string;
-  mood: string;
 }
 
-function Greeting({ name, mood }: GreetingProps) {
+function Greeting({ name }: GreetingProps) {
+  const [now, setNow] = useState(new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
-    <>
-      <h1 className="font-script text-4xl text-rose">Welcome, {name} ♡</h1>
-      <p className="mt-2">Today's mood: {mood}</p>
-    </>
+    <header>
+      <h1 className="font-script text-4xl text-rose">Welcome back, {name} ♡</h1>
+      <p className="mt-2">
+        {now.toLocaleDateString('en-US', { dateStyle: 'full' })} · {now.toLocaleTimeString('en-US')}
+      </p>
+    </header>
   );
 }
 

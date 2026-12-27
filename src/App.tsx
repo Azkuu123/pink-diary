@@ -3,6 +3,8 @@ import { Route, Routes, useLocation } from 'react-router';
 import Navbar from './components/Navbar';
 import ComingSoon from './pages/ComingSoon';
 import Landing from './pages/Landing';
+import DashboardLayout from './components/DashboardLayout';
+import Dashboard from './pages/Dashboard';
 
 function App() {
   const location = useLocation();
@@ -10,10 +12,10 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen overflow-hidden bg-linear-to-br from-baby to-cream">
-        <Navbar />
+        {!location.pathname.startsWith('/dashboard') && <Navbar />}
         <AnimatePresence mode="wait">
           <motion.main
-            key={location.pathname}
+            key={location.pathname.split('/')[1]}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
@@ -23,6 +25,13 @@ function App() {
               <Route path="/" element={<Landing />} />
               <Route path="/login" element={<ComingSoon title="Log in" />} />
               <Route path="/signup" element={<ComingSoon title="Sign up" />} />
+              <Route path="/dashboard" element={<DashboardLayout />}>
+  <Route index element={<Dashboard />} />
+  <Route path="diary" element={<ComingSoon title="My Diary" />} />
+  <Route path="calendar" element={<ComingSoon title="Calendar" />} />
+  <Route path="gallery" element={<ComingSoon title="Memory Gallery" />} />
+  <Route path="quotes" element={<ComingSoon title="Quotes" />} />
+</Route>
             </Routes>
           </motion.main>
         </AnimatePresence>
