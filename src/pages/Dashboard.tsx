@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import Card from '../components/Card';
 import Greeting from '../components/Greeting';
+import { useAuth } from '../context/AuthContext';
 
 const quotes = [
   'Be gentle with yourself today.',
@@ -11,10 +12,11 @@ const quotes = [
 
 function Dashboard() {
   const quote = quotes[new Date().getDate() % quotes.length];
+  const { user } = useAuth();
 
   return (
     <div className="space-y-6">
-      <Greeting name="lovely" />
+      <Greeting name={user?.displayName ?? 'lovely'} />
       <Card>
         <h2 className="font-bold text-rose">Daily quote ✨</h2>
         <p className="mt-2 font-script text-2xl">{quote}</p>

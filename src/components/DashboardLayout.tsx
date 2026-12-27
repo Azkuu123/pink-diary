@@ -1,5 +1,7 @@
 import { BookHeart, CalendarDays, Images, LayoutDashboard, Quote } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router';
+import { signOut } from 'firebase/auth';
+import { auth } from '../firebase';
 
 const links = [
   { to: '/dashboard', label: 'Home', Icon: LayoutDashboard },
@@ -27,6 +29,9 @@ function DashboardLayout() {
             <Icon size={18} aria-hidden="true" /> {label}
           </NavLink>
         ))}
+        <button onClick={() => signOut(auth)} className="rounded-full px-4 py-2 text-left font-bold text-rose hover:bg-baby">
+  Log out
+</button>
       </aside>
       <div className="flex-1">
         <Outlet />

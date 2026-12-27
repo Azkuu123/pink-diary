@@ -5,6 +5,8 @@ import ComingSoon from './pages/ComingSoon';
 import Landing from './pages/Landing';
 import DashboardLayout from './components/DashboardLayout';
 import Dashboard from './pages/Dashboard';
+import ProtectedRoute from './components/ProtectedRoute';
+import AuthPage from './pages/AuthPage';
 
 function App() {
   const location = useLocation();
@@ -23,9 +25,9 @@ function App() {
           >
             <Routes location={location}>
               <Route path="/" element={<Landing />} />
-              <Route path="/login" element={<ComingSoon title="Log in" />} />
-              <Route path="/signup" element={<ComingSoon title="Sign up" />} />
-              <Route path="/dashboard" element={<DashboardLayout />}>
+              <Route path="/login" element={<AuthPage mode="login" />} />
+              <Route path="/signup" element={<AuthPage mode="signup" />} />
+              <Route path="/dashboard" element={<ProtectedRoute><DashboardLayout /></ProtectedRoute>}>
   <Route index element={<Dashboard />} />
   <Route path="diary" element={<ComingSoon title="My Diary" />} />
   <Route path="calendar" element={<ComingSoon title="Calendar" />} />
