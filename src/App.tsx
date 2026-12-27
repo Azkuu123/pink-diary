@@ -9,6 +9,8 @@ import ProtectedRoute from './components/ProtectedRoute';
 import AuthPage from './pages/AuthPage';
 import Diary from './pages/Diary';
 import CalendarPage from './pages/CalendarPage';
+import Gallery from './pages/Gallery';
+import Quotes from './pages/Quotes';
 
 function App() {
   const location = useLocation();
@@ -33,8 +35,8 @@ function App() {
   <Route index element={<Dashboard />} />
   <Route path="diary" element={<Diary />} />
   <Route path="calendar" element={<CalendarPage />} />
-  <Route path="gallery" element={<ComingSoon title="Memory Gallery" />} />
-  <Route path="quotes" element={<ComingSoon title="Quotes" />} />
+  <Route path="gallery" element={<Gallery />} />
+  <Route path="quotes" element={<Quotes />} />
 </Route>
             </Routes>
           </motion.main>
