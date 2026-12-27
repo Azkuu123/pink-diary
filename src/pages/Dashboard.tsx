@@ -3,6 +3,8 @@ import Card from "../components/Card";
 import Greeting from "../components/Greeting";
 import { useAuth } from "../context/AuthContext";
 import { useEntries } from "../hooks/useEntries";
+import MoodPicker from '../components/MoodPicker';
+import { useMoods } from '../hooks/useMoods';
 
 const quotes = [
   "Be gentle with yourself today.",

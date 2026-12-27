@@ -8,6 +8,7 @@ import Dashboard from './pages/Dashboard';
 import ProtectedRoute from './components/ProtectedRoute';
 import AuthPage from './pages/AuthPage';
 import Diary from './pages/Diary';
+import CalendarPage from './pages/CalendarPage';
 
 function App() {
   const location = useLocation();
@@ -31,7 +32,7 @@ function App() {
               <Route path="/dashboard" element={<ProtectedRoute><DashboardLayout /></ProtectedRoute>}>
   <Route index element={<Dashboard />} />
   <Route path="diary" element={<Diary />} />
-  <Route path="calendar" element={<ComingSoon title="Calendar" />} />
+  <Route path="calendar" element={<CalendarPage />} />
   <Route path="gallery" element={<ComingSoon title="Memory Gallery" />} />
   <Route path="quotes" element={<ComingSoon title="Quotes" />} />
 </Route>
