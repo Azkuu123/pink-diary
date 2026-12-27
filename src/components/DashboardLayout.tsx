@@ -2,6 +2,7 @@ import { BookHeart, CalendarDays, Images, LayoutDashboard, Quote } from 'lucide-
 import { NavLink, Outlet } from 'react-router';
 import { signOut } from 'firebase/auth';
 import { auth } from '../firebase';
+import FloatingDecor from '../components/FloatingDecor';
 
 const links = [
   { to: '/dashboard', label: 'Home', Icon: LayoutDashboard },
@@ -21,8 +22,8 @@ function DashboardLayout() {
             to={to}
             end
             className={({ isActive }) =>
-              `flex items-center gap-2 rounded-full px-4 py-2 font-bold transition ${
-                isActive ? 'bg-rose text-white' : 'hover:bg-baby'
+              `flex items-center gap-2 rounded-full px-4 py-2 font-bold transition hover:translate-x-1 ${
+                isActive ?  'bg-rose text-white' : 'hover:bg-baby'
               }`
             }
           >
@@ -33,7 +34,8 @@ function DashboardLayout() {
   Log out
 </button>
       </aside>
-      <div className="flex-1">
+      <FloatingDecor />
+      <div className="min-w-0 flex-1">
         <Outlet />
       </div>
     </div>

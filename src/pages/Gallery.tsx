@@ -2,6 +2,7 @@ import { useState, type ComponentProps } from 'react';
 import { addDoc, collection, deleteDoc, doc } from 'firebase/firestore';
 import { db } from '../firebase';
 import { useUserCollection } from '../hooks/useUserCollection';
+import ConfirmModal from '../components/ConfirmModal';
 
 interface Memory {
   url: string;
@@ -18,6 +19,7 @@ function Gallery() {
   const [date, setDate] = useState(new Date().toLocaleDateString('en-CA'));
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
 
   const handleSubmit: ComponentProps<'form'>['onSubmit'] = async (e) => {
     e.preventDefault();
@@ -54,7 +56,7 @@ function Gallery() {
   };
 
   const remove = async (id: string) => {
-    if (!window.confirm('Remove this memory from your gallery?')) return;
+    
     try {
       await deleteDoc(doc(db, 'users', uid, 'memories', id));
     } catch {
@@ -81,10 +83,19 @@ function Gallery() {
             <img src={m.url} alt={m.caption} className="h-56 w-full object-cover" />
             <figcaption className="mt-2 font-script text-2xl">{m.caption}</figcaption>
             <p className="text-sm">{m.date}</p>
-            <button onClick={() => remove(m.id)} className="font-bold text-rose">Remove</button>
+            <button onClick={() => setDeleteId(m.id)} className="font-bold text-rose">Remove</button>
           </figure>
         ))}
       </div>
+      <ConfirmModal
+  open={deleteId !== null}
+  message="Delete this item?"
+  onCancel={() => setDeleteId(null)}
+  onConfirm={() => {
+    remove(deleteId!);
+    setDeleteId(null);
+  }}
+/>
     </div>
   );
 }
