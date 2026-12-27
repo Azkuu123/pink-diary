@@ -26,6 +26,10 @@ function Gallery() {
       setMessage('Please choose an image under 5 MB.');
       return;
     }
+    if (!caption.trim()) {
+  setMessage('Please add a caption.');
+  return;
+}
     setBusy(true);
     setMessage('');
     try {

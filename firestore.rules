@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+
+      function isOwner() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+      function onlyFields(fields) {
+        return request.resource.data.keys().hasOnly(fields)
+          && request.resource.data.keys().hasAll(fields);
+      }
+      function isText(value, max) {
+        return value is string && value.size() > 0 && value.size() <= max;
+      }
+      function isDate(value) {
+        return value is string && value.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}');
+      }
+
+      match /entries/{id} {
+        allow read, delete: if isOwner();
+        allow create, update: if isOwner()
+          && onlyFields(['title', 'text', 'date'])
+          && isText(request.resource.data.title, 100)
+          && isText(request.resource.data.text, 5000)
+          && isDate(request.resource.data.date);
+      }
+
+      match /moods/{date} {
+        allow read, delete: if isOwner();
+        allow create, update: if isOwner()
+          && isDate(date)
+          && onlyFields(['mood'])
+          && request.resource.data.mood in
+            ['Happy', 'Sad', 'Excited', 'Calm', 'Anxious', 'Grateful', 'Tired'];
+      }
+
+      match /memories/{id} {
+        allow read, delete: if isOwner();
+        allow create: if isOwner()
+          && onlyFields(['url', 'caption', 'date'])
+          && isText(request.resource.data.url, 500)
+          && request.resource.data.url.matches('https://res[.]cloudinary[.]com/.*')
+          && isText(request.resource.data.caption, 100)
+          && isDate(request.resource.data.date);
+      }
+
+      match /favorites/{id} {
+        allow read, delete: if isOwner();
+        allow create, update: if isOwner()
+          && onlyFields(['text'])
+          && isText(request.resource.data.text, 200);
+      }
+    }
+  }
+}
