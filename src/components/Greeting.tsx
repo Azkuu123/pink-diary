@@ -1,9 +1,15 @@
 interface GreetingProps {
   name: string;
+  mood: string;
 }
 
-function Greeting({ name }: GreetingProps) {
-  return <h1>Welcome to Pink Diary, {name} ♡</h1>;
+function Greeting({ name, mood }: GreetingProps) {
+  return (
+    <>
+      <h1 className="font-script text-4xl text-rose">Welcome, {name} ♡</h1>
+      <p className="mt-2">Aaj ka mood: {mood}</p>
+    </>
+  );
 }
 
 export default Greeting;

@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-blush: #f8c8d8;
+  --color-baby: #fde4ec;
+  --color-cream: #fff8f2;
+  --color-rose: #b83b6b;
+  --color-plum: #5b2a42;
+
+  --font-script: "Dancing Script", cursive;
+  --font-body: "Quicksand", sans-serif;
+}
+
+body {
+  @apply bg-cream text-plum font-body;
+}
