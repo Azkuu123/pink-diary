@@ -4,6 +4,9 @@ import { useAuth } from '../context/AuthContext';
 import { db } from '../firebase';
 
 export interface Entry {
+  tags?: string[];
+  favorite?: boolean;
+  mood?: string;
   id: string;
   title: string;
   text: string;

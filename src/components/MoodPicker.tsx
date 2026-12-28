@@ -11,6 +11,7 @@ function MoodPicker({ selected, onSelect }: MoodPickerProps) {
     <div className="mt-3 flex flex-wrap gap-2">
       {Object.entries(moodIcons).map(([mood, icon]) => (
         <motion.button
+          type="button"
           key={mood}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}

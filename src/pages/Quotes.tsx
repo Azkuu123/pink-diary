@@ -3,20 +3,16 @@ import { deleteDoc, doc, setDoc } from 'firebase/firestore';
 import Card from '../components/Card';
 import { db } from '../firebase';
 import { useUserCollection } from '../hooks/useUserCollection';
+import { quotes } from '../data/quotes';
 
-const quotes = [
-  'Be gentle with yourself today.',
-  'Small steps still move you forward.',
-  'Your story is worth writing down.',
-  'You are allowed to bloom slowly.',
-  'You are enough as you are.',
-  'Rest is part of the journey.',
-];
-
-const random = () => Math.floor(Math.random() * quotes.length);
+const random = (current = -1) => {
+  let next = current;
+  while (next === current) next = Math.floor(Math.random() * quotes.length);
+  return next;
+};
 
 function Quotes() {
-  const [index, setIndex] = useState(random);
+  const [index, setIndex] = useState(() => random());
   const { items, error, uid } = useUserCollection<{ text: string }>('favorites');
   const [failed, setFailed] = useState('');
   const isSaved = items.some((f) => f.id === String(index));
@@ -35,7 +31,7 @@ function Quotes() {
       <Card>
         <p className="font-script text-3xl text-rose">{quotes[index]}</p>
         <div className="mt-4 flex gap-4 font-bold">
-          <button onClick={() => setIndex(random())}>New quote ✨</button>
+          <button onClick={() => setIndex(random(index))}>New quote ✨</button>
           <button onClick={() => toggle(String(index), quotes[index], isSaved)}>
             {isSaved ? '♥ Saved' : '♡ Favorite'}
           </button>

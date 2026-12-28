@@ -12,9 +12,12 @@ function Greeting({ name }: GreetingProps) {
     return () => clearInterval(timer);
   }, []);
 
+  const hour = now.getHours();
+const hello = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+
   return (
     <header>
-      <h1 className="font-script text-4xl text-rose">Welcome back, {name} ♡</h1>
+      <h1 className="font-script text-4xl text-rose">{hello}, {name} ♡</h1>
       <p className="mt-2">
         {now.toLocaleDateString('en-US', { dateStyle: 'full' })} · {now.toLocaleTimeString('en-US')}
       </p>

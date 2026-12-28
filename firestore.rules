@@ -18,13 +18,18 @@ service cloud.firestore {
       }
 
       match /entries/{id} {
-        allow read, delete: if isOwner();
-        allow create, update: if isOwner()
-          && onlyFields(['title', 'text', 'date'])
-          && isText(request.resource.data.title, 100)
-          && isText(request.resource.data.text, 5000)
-          && isDate(request.resource.data.date);
-      }
+  allow read, delete: if isOwner();
+  allow create, update: if isOwner()
+    && request.resource.data.keys().hasOnly(['title', 'text', 'date', 'mood', 'favorite', 'tags'])
+    && request.resource.data.get('tags', []) is list
+    && request.resource.data.get('tags', []).size() <= 5
+    && request.resource.data.keys().hasAll(['title', 'text', 'date'])
+    && isText(request.resource.data.title, 100)
+    && isText(request.resource.data.text, 5000)
+    && isDate(request.resource.data.date)
+    && request.resource.data.get('mood', 'Calm') in ['Happy', 'Sad', 'Excited', 'Calm', 'Anxious', 'Grateful', 'Tired']
+    && request.resource.data.get('favorite', false) is bool;
+}
 
       match /moods/{date} {
         allow read, delete: if isOwner();
@@ -51,6 +56,30 @@ service cloud.firestore {
           && onlyFields(['text'])
           && isText(request.resource.data.text, 200);
       }
+
+      match /todos/{id} {
+        allow read, delete: if isOwner();
+        allow create, update: if isOwner()
+          && onlyFields(['text', 'done'])
+          && isText(request.resource.data.text, 100)
+          && request.resource.data.done is bool;
+}
+match /gratitude/{id} {
+  allow read, delete: if isOwner();
+  allow create: if isOwner()
+    && onlyFields(['text', 'date'])
+    && isText(request.resource.data.text, 200)
+    && isDate(request.resource.data.date);
+}
+
+match /capsules/{id} {
+  allow read, delete: if isOwner();
+  allow create: if isOwner()
+    && onlyFields(['title', 'message', 'openDate'])
+    && isText(request.resource.data.title, 100)
+    && isText(request.resource.data.message, 5000)
+    && isDate(request.resource.data.openDate);
+}
     }
   }
 }

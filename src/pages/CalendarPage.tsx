@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import Card from '../components/Card';
-import MoodPicker from '../components/MoodPicker';
 import { useEntries } from '../hooks/useEntries';
-import { moodIcons, useMoods } from '../hooks/useMoods';
+import { moodIcons } from '../hooks/useMoods';
 
 const toKey = (d: Date) => d.toLocaleDateString('en-CA');
 
@@ -11,7 +10,6 @@ function CalendarPage() {
   const [month, setMonth] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
   const [selected, setSelected] = useState(today);
   const { entries, error: entryError } = useEntries();
-  const { moods, saveMood, error } = useMoods();
 
   const year = month.getFullYear();
   const index = month.getMonth();
@@ -47,9 +45,10 @@ function CalendarPage() {
               >
                 {i + 1}
                 <span className="block text-sm">
-                  {moodIcons[moods[key]]}
-                  {entries.some((e) => e.date === key) && '📝'}
-                </span>
+  {entries.filter((e) => e.date === key).slice(0, 3).map((e) => (
+    <span key={e.id}>{moodIcons[e.mood ?? ''] ?? '📝'}</span>
+  ))}
+</span>
               </button>
             );
           })}
@@ -58,16 +57,12 @@ function CalendarPage() {
 
       <Card>
         <h2 className="font-bold text-rose">{selected}</h2>
-        {selected <= today ? (
-          <MoodPicker selected={moods[selected]} onSelect={(mood) => saveMood(selected, mood)} />
-        ) : (
-          <p className="mt-2">You can add a mood when this day arrives.</p>
-        )}
-        {(error || entryError) && <p role="alert" className="text-red-600">{error || entryError}</p>}
+        
+        {entryError && <p role="alert" className="text-red-600">{entryError}</p>}
         {dayEntries.length === 0 && <p className="mt-4">No entries on this date.</p>}
         {dayEntries.map((e) => (
           <div key={e.id} className="mt-4">
-            <h3 className="font-bold">{e.title}</h3>
+            <h3 className="font-bold">{moodIcons[e.mood ?? '']} {e.title}</h3>
             <p className="whitespace-pre-wrap break-words">{e.text}</p>
           </div>
         ))}

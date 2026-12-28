@@ -5,6 +5,7 @@ import App from './App';
 import './index.css';
 import { AuthProvider } from './context/AuthContext';
 
+document.documentElement.dataset.theme = localStorage.getItem('theme') ?? 'pink';
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>

@@ -24,3 +24,82 @@ body {
     50% { transform: translateY(-18px) rotate(8deg); }
   }
 }
+
+:root[data-theme='lavender'] {
+  --color-blush: #d9c8f5;
+  --color-baby: #eee6fc;
+  --color-cream: #fbf9ff;
+  --color-rose: #7350b5;
+  --color-plum: #3b2a5b;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-blush: #6b3f57;
+  --color-baby: #3a2636;
+  --color-cream: #1d141f;
+  --color-white: #2b1e2d;
+  --color-rose: #f28fba;
+  --color-plum: #f8e5ee;
+}
+
+/* Strawberry: coral red and cream */
+:root[data-theme='strawberry'] {
+  --color-blush: #ff7b7b;
+  --color-baby: #ffaaa5;
+  --color-cream: #ffe3dc;
+  --color-white: #fffaf0;
+  --color-rose: #b51226;
+  --color-plum: #4a0d12;
+}
+
+/* Cherry: dark wine */
+:root[data-theme='cherry'] {
+  color-scheme: dark;
+  --color-blush: #9e2a4d;
+  --color-baby: #5c0b25;
+  --color-cream: #2a0410;
+  --color-white: #450a1e;
+  --color-rose: #ff8fab;
+  --color-plum: #ffe8ee;
+}
+
+/* Peach: warm orange */
+:root[data-theme='peach'] {
+  --color-blush: #ffad66;
+  --color-baby: #ffd0a1;
+  --color-cream: #ffeed9;
+  --color-white: #fffaf3;
+  --color-rose: #a84300;
+  --color-plum: #4f2500;
+}
+
+/* Golden: champagne and gold */
+:root[data-theme='rosegold'] {
+  --color-blush: #d4a94f;
+  --color-baby: #ecd59f;
+  --color-cream: #fbf3dc;
+  --color-white: #fffcf2;
+  --color-rose: #855a0c;
+  --color-plum: #43300a;
+}
+
+:root[data-theme='mint'] {
+  --color-blush: #bfe8d6;
+  --color-baby: #e0f5ec;
+  --color-cream: #fbfffd;
+  --color-rose: #2f7a62;
+  --color-plum: #1f463a;
+}
+
+:root[data-theme='babyblue'] {
+  --color-blush: #c3dcf5;
+  --color-baby: #e3f0fc;
+  --color-cream: #fafdff;
+  --color-rose: #3a6ea5;
+  --color-plum: #23405e;
+}
+
+@media print {
+  body:has(#print-diary) #root { display: none; }
+}
