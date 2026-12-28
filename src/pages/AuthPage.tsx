@@ -1,5 +1,5 @@
 import { useState, type ComponentProps } from 'react';
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from 'firebase/auth';
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, sendPasswordResetEmail } from 'firebase/auth';
 import { Navigate } from 'react-router';
 import Card from '../components/Card';
 import { useAuth } from '../context/AuthContext';
@@ -14,10 +14,23 @@ function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [info, setInfo] = useState('');
   const isSignup = mode === 'signup';
   const title = isSignup ? 'Sign up' : 'Log in';
 
   if (user && !busy) return <Navigate to="/dashboard" replace />;
+
+  const reset = async () => {
+  setError('');
+  setInfo('');
+  if (!email) return setError('Type your email first.');
+  try {
+    await sendPasswordResetEmail(auth, email);
+    setInfo('If an account exists, a reset link has been sent. Please check your Spam folder too.');
+  } catch {
+    setError('Could not send the reset email.');
+  }
+};
 
   const handleSubmit: ComponentProps<'form'>['onSubmit'] = async (e) => {
     e.preventDefault();
@@ -55,6 +68,10 @@ function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
           <button disabled={busy} className="w-full rounded-full bg-rose py-2 font-bold text-white disabled:opacity-50">
             {busy ? 'Please wait…' : title}
           </button>
+          {!isSignup && (
+  <button type="button" onClick={reset} className="w-full text-sm text-rose underline">Forgot password?</button>
+)}
+{info && <p role="status" className="text-sm">{info}</p>}
         </form>
       </Card>
     </div>

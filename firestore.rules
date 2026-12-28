@@ -80,6 +80,32 @@ match /capsules/{id} {
     && isText(request.resource.data.message, 5000)
     && isDate(request.resource.data.openDate);
 }
+
+match /countdowns/{id} {
+  allow read, delete: if isOwner();
+  allow create: if isOwner()
+    && onlyFields(['title', 'date'])
+    && isText(request.resource.data.title, 60)
+    && isDate(request.resource.data.date);
+}
+
+match /habits/{id} {
+  allow read, delete: if isOwner();
+  allow create, update: if isOwner()
+    && onlyFields(['name', 'days'])
+    && isText(request.resource.data.name, 50)
+    && request.resource.data.days is list
+    && request.resource.data.days.size() <= 365;
+}
+
+match /vision/{id} {
+  allow read, delete: if isOwner();
+  allow create, update: if isOwner()
+    && onlyFields(['url', 'title', 'done'])
+    && request.resource.data.url.matches('https://res[.]cloudinary[.]com/.*')
+    && isText(request.resource.data.title, 80)
+    && request.resource.data.done is bool;
+}
     }
   }
 }

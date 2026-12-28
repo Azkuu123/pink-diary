@@ -6,6 +6,7 @@ import { useEntries } from "../hooks/useEntries";
 import { moodIcons } from "../hooks/useMoods";
 import { quotes } from '../data/quotes';
 import Insights from '../components/Insights';
+import OnThisDay from '../components/OnThisDay';
 
 function Dashboard() {
   const quote = quotes[Math.floor(Date.now() / 86_400_000) % quotes.length];
@@ -20,6 +21,7 @@ function Dashboard() {
         <p className="mt-2 font-script text-2xl">{quote}</p>
       </Card>
       <Insights entries={entries} />
+      <OnThisDay entries={entries} />
       <div className="flex flex-wrap gap-3">
         <Link to="/dashboard/diary" className="rounded-full bg-rose px-5 py-2 font-bold text-white">
           Write an entry

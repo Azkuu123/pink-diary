@@ -11,6 +11,10 @@ import {
   Flower2,
   ChartColumn,
   Wind,
+  Brush, 
+  Hourglass,
+  Sprout,
+  Star,
 } from "lucide-react";
 import { NavLink, Outlet } from "react-router";
 import { signOut } from "firebase/auth";
@@ -18,6 +22,7 @@ import { auth } from "../firebase";
 import FloatingDecor from "../components/FloatingDecor";
 import ThemePicker from "./ThemePicker";
 import BookCover from './BookCover';
+import Sounds from './Sounds';
 
 const links = [
   { to: "/dashboard", label: "Home", Icon: LayoutDashboard },
@@ -32,6 +37,10 @@ const links = [
   { to: '/dashboard/garden', label: 'Garden', Icon: Flower2 },
   { to: '/dashboard/stats', label: 'Stats', Icon: ChartColumn },
   { to: '/dashboard/calm', label: 'Calm', Icon: Wind },
+  { to: '/dashboard/doodle', label: 'Doodle', Icon: Brush },
+  { to: '/dashboard/countdown', label: 'Countdown', Icon: Hourglass },
+  { to: '/dashboard/habits', label: 'Habits', Icon: Sprout },
+  { to: '/dashboard/vision', label: 'Vision', Icon: Star },
 ];
 
 function DashboardLayout() {
@@ -52,6 +61,7 @@ function DashboardLayout() {
             <Icon size={18} aria-hidden="true" /> {label}
           </NavLink>
         ))}
+        <Sounds />
         <ThemePicker />
         <button
           onClick={() => signOut(auth)}
