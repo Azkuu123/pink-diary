@@ -6,6 +6,9 @@ A private digital journal web app with a soft coquette design, built with React,
 
 **Live demo:** https://pink-diary-eight.vercel.app
 
+![Landing page](Screenshots/home.png)
+![Dashboard](Screenshots/dashboard.png)
+
 ## Features
 
 **Journal**
